@@ -24,3 +24,6 @@ urlpatterns = [
 
 from django.http import HttpResponse
 urlpatterns.append(path('', lambda request: HttpResponse('Hello from Render')))
+
+from django.http import HttpResponse
+urlpatterns.append(path('', lambda request: HttpResponse('Hello from Render')))

@@ -137,3 +137,15 @@ WN = 'whitenoise.middleware.WhiteNoiseMiddleware'
 if WN not in MIDDLEWARE:
     MIDDLEWARE.insert(1, WN)
 STATIC_ROOT = BASE_DIR / 'staticfiles'
+
+# Render
+import os
+SECRET_KEY = os.environ.get('SECRET_KEY', SECRET_KEY)
+DEBUG = 'RENDER' not in os.environ
+ALLOWED_HOSTS = ['localhost', '127.0.0.1']
+if os.environ.get('RENDER_EXTERNAL_HOSTNAME'):
+    ALLOWED_HOSTS.append(os.environ['RENDER_EXTERNAL_HOSTNAME'])
+WN = 'whitenoise.middleware.WhiteNoiseMiddleware'
+if WN not in MIDDLEWARE:
+    MIDDLEWARE.insert(1, WN)
+STATIC_ROOT = BASE_DIR / 'staticfiles'
