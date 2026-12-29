@@ -149,3 +149,4 @@ WN = 'whitenoise.middleware.WhiteNoiseMiddleware'
 if WN not in MIDDLEWARE:
     MIDDLEWARE.insert(1, WN)
 STATIC_ROOT = BASE_DIR / 'staticfiles'
+CSRF_TRUSTED_ORIGINS = ['https://pjitbd.onrender.com']
